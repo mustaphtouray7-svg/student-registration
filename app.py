@@ -352,6 +352,97 @@ h1{margin:0;color:var(--ink);font-size:24px;letter-spacing:.8px;line-height:1.2}
 .footer-seal{width:42px;height:42px;display:grid;place-items:center;border:2px solid #c8d9eb;border-radius:50%;color:var(--blue);font-size:8px;font-weight:900;letter-spacing:.5px;transform:rotate(-12deg)}
 @media(max-width:600px){body{padding:10px 7px}.content{padding:25px 18px}.logo{width:65px;height:65px}.brand{gap:10px}.brand-name{font-size:15px}.brand-sub{font-size:8px;letter-spacing:.8px}.doc-code{font-size:8px}.doc-code b{font-size:10px}.header{gap:8px}.title-row{margin-top:23px}h1{font-size:19px}.subtitle{margin-left:18px}.reference{padding:16px;gap:8px}.ref-number{font-size:23px}.status{padding:8px;font-size:8px}.data-grid{grid-template-columns:1fr}.data-card{min-height:65px}.verification{grid-template-columns:1fr 90px;gap:10px;padding:12px}.qr{width:88px;height:88px}.steps{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.contact-links{text-align:left}.footer{align-items:flex-start}.actions{padding:0 2px}}
 @media print{body{padding:0;background:#fff}.actions{display:none}.page{max-width:none}.document{box-shadow:none;border:0}.content{padding:28px 36px}.topline,.reference,.status,.notice,.step-num{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Compact receipt layout: keep the acknowledgement and actions visible with minimal scrolling. */
+@media screen{
+body{padding:8px}
+.page{max-width:760px}
+.content{padding:20px 26px 16px}
+.header{padding-bottom:12px}
+.logo{width:62px;height:62px}
+.brand{gap:10px}
+.brand-name{font-size:17px}
+.brand-sub{font-size:8px;letter-spacing:1px}
+.title-row{margin:15px 0 5px}
+.title-mark{height:34px}
+h1{font-size:20px}
+.subtitle{font-size:10px;margin:0 0 12px 18px}
+.reference{padding:12px 16px}
+.ref-number{font-size:24px}
+.section-head{margin:14px 0 7px;font-size:9px}
+.data-grid{gap:7px}
+.data-card{min-height:51px;padding:8px 11px}
+.data-label{font-size:8px;margin-bottom:4px}
+.data-value{font-size:11px;line-height:1.3}
+.verification{margin-top:12px;padding:10px 13px;grid-template-columns:1fr 76px;gap:12px}
+.verify-title{font-size:10px;margin-bottom:4px}
+.verify-copy{font-size:9px;line-height:1.35}
+.qr{width:72px;height:72px;padding:4px}
+.notice{margin-top:10px;padding:9px 11px;grid-template-columns:25px 1fr;gap:8px}
+.notice-icon{width:23px;height:23px}
+.notice strong{font-size:9px;margin-bottom:3px}
+.notice p{font-size:8px;line-height:1.35}
+.next{margin-top:12px}
+.next-title{font-size:9px;margin-bottom:6px}
+.steps{gap:5px}
+.step{padding:6px 8px;gap:7px}
+.step-num{flex-basis:19px;height:19px;font-size:8px}
+.step p,.step b{font-size:8px;line-height:1.3}
+.contact{margin-top:10px;padding:9px 12px}
+.contact b{font-size:9px;margin-bottom:2px}
+.contact small,.contact-links a{font-size:9px}
+.footer{margin-top:12px;padding-top:8px;font-size:8px}
+.footer-seal{width:34px;height:34px;font-size:7px}
+.actions{margin-bottom:8px;gap:6px}
+.actions a,.actions button{padding:9px 11px;font-size:11px}
+}
+@media screen and (max-width:600px){
+body{padding:5px 4px}
+.content{padding:13px 11px 10px}
+.header{gap:6px}
+.logo{width:46px;height:46px}
+.brand{gap:6px}
+.brand-name{font-size:12px;letter-spacing:.4px}
+.brand-sub{font-size:6px;letter-spacing:.35px}
+.doc-code{font-size:6px;letter-spacing:.5px}
+.doc-code b{font-size:8px}
+.title-row{margin:10px 0 4px;gap:8px}
+.title-mark{width:5px;height:27px}
+h1{font-size:15px;letter-spacing:.2px}
+.subtitle{font-size:8px;line-height:1.3;margin:0 0 8px 13px}
+.reference{padding:9px 10px;gap:5px}
+.ref-label{font-size:7px;letter-spacing:.8px}
+.ref-number{font-size:19px}
+.status{padding:6px 7px;font-size:7px}
+.section-head{margin:9px 0 5px;font-size:7px;letter-spacing:1px}
+.data-grid{grid-template-columns:1fr 1fr;gap:5px}
+.data-card{min-height:43px;padding:6px 8px}
+.data-label{font-size:6px;letter-spacing:.5px;margin-bottom:3px}
+.data-value{font-size:9px;line-height:1.2}
+.verification{margin-top:8px;padding:7px 8px;grid-template-columns:1fr 58px;gap:7px}
+.verify-title{font-size:8px}
+.verify-copy{font-size:7px;line-height:1.25}
+.qr{width:56px;height:56px;padding:3px}
+.notice{margin-top:7px;padding:7px 8px;grid-template-columns:19px 1fr;gap:6px}
+.notice-icon{width:18px;height:18px;font-size:9px}
+.notice strong{font-size:7px}
+.notice p{font-size:7px;line-height:1.25}
+.next{margin-top:8px}
+.next-title{font-size:8px;margin-bottom:4px}
+.steps{grid-template-columns:1fr 1fr;gap:4px}
+.step{padding:5px 6px;gap:5px}
+.step-num{flex-basis:16px;height:16px;font-size:7px}
+.step p,.step b{font-size:7px;line-height:1.2}
+.contact{margin-top:7px;padding:7px 8px;gap:5px}
+.contact b{font-size:8px}
+.contact small,.contact-links a{font-size:7px}
+.contact-links{gap:3px}
+.footer{margin-top:8px;padding-top:6px;font-size:7px;line-height:1.3}
+.footer-seal{width:27px;height:27px;font-size:6px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.actions a,.actions button{padding:8px 4px;font-size:9px;min-width:0}
+}
+
 .actions .download-btn{background:#1768bd;border-color:#1768bd;color:#fff}.actions .image-btn{background:#eaf2fb;border-color:#b8cce2;color:#102b4e}.actions .print-btn{background:#fff;border-color:#aebfd2;color:#102b4e}.actions button:hover{filter:brightness(.96)}@media(max-width:600px){.actions{flex-wrap:wrap}.actions a,.actions button{flex:1 1 42%;text-align:center;padding:11px 8px}}
 </style>
 </head>
