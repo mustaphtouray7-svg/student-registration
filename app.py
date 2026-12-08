@@ -288,116 +288,107 @@ def registration_receipt(applicant_id):
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GSH Registration Acknowledgement</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSH Official Registration Acknowledgement</title>
 <style>
-:root{--navy:#12345b;--blue:#1768bd;--pale:#edf4fc;--ink:#17243a;--muted:#64748b;--line:#e3eaf3}
+:root{--ink:#102b4e;--blue:#1768bd;--sky:#69b4f4;--pale:#edf5ff;--line:#d9e4f0;--muted:#63758b}
 *{box-sizing:border-box}
-body{margin:0;padding:28px 16px;background:radial-gradient(circle at 12% 4%,#dceaff 0,transparent 30%),#edf2f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.page{max-width:760px;margin:0 auto}
-.toolbar{display:flex;justify-content:flex-end;gap:10px;margin:0 0 14px}
-.toolbar button,.toolbar a{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:700;cursor:pointer}
-.toolbar a{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.sheet{position:relative;overflow:hidden;background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 20px 55px #173b6422}.sheet:after{content:"GSH";position:absolute;right:-12px;bottom:135px;font-size:116px;font-weight:900;letter-spacing:5px;color:#12345b;opacity:.025;transform:rotate(-18deg);pointer-events:none}
-.top-band{height:12px;background:linear-gradient(90deg,#0c2444,#1768bd 55%,#82b8f0)}.eyebrow{display:inline-block;margin-top:15px;padding:6px 11px;border:1px solid #c9dafa;border-radius:999px;background:#f2f7ff;color:#245b99;font-size:10px;font-weight:800;letter-spacing:1.1px}.seal{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:6px;border-radius:50%;background:#e6f5ec;color:#177344;font-size:15px;vertical-align:middle}
-.inner{padding:34px 42px 38px}
-.header{text-align:center;padding-bottom:25px;border-bottom:1px solid var(--line)}
-.logo{display:block;width:104px;height:104px;object-fit:contain;margin:0 auto 10px}
-.org{margin:0;color:var(--navy);font-size:21px;font-weight:800;letter-spacing:1px}
-.tagline{margin:6px 0 0;color:var(--muted);font-size:12px;letter-spacing:.7px}
-.heading{margin:26px 0 7px;text-align:center;color:var(--navy);font-size:22px;letter-spacing:.5px}
-.intro{margin:0;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
-.ref-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:25px 0;padding:18px 20px;background:var(--pale);border:1px solid #d8e7f8;border-radius:12px}
-.ref-label{display:block;color:#526780;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.ref-number{display:block;margin-top:5px;color:var(--navy);font-size:25px;font-weight:800;letter-spacing:.5px}
-.status{flex-shrink:0;padding:9px 12px;border-radius:999px;background:#e4f5eb;color:#176334;font-size:11px;font-weight:800;letter-spacing:.5px}
-.section-title{margin:26px 0 10px;color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.details{width:100%;border-collapse:collapse}
-.details td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
-.details td:first-child{width:40%;color:var(--muted);font-weight:700}
-.details td:last-child{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
-.notice{margin-top:24px;padding:16px 18px;border:1px solid #dce7f3;border-left:4px solid var(--blue);border-radius:9px;background:#f8fbff;color:#43566d;font-size:12px;line-height:1.65}
-.notice strong{display:block;margin-bottom:4px;color:var(--navy);font-size:13px}
-.next-panel{margin-top:20px;padding:18px 19px;border:1px solid #dce7f3;border-radius:12px;background:#fff}
-.next-heading{margin:0 0 13px;color:var(--navy);font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
-.next-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.next-step{display:flex;gap:10px;align-items:flex-start;padding:11px;border-radius:9px;background:#f5f8fc;color:#526780;font-size:11px;line-height:1.55}
-.step-no{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#e1efff;color:#1456a0;font-size:11px;font-weight:800}
-.next-step strong{display:block;margin-bottom:3px;color:#183b63;font-size:12px}
-.contact-panel{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;padding:15px 17px;border-radius:11px;background:linear-gradient(110deg,#102f54,#1a5d9f);color:#fff}
-.contact-panel strong{display:block;margin-bottom:4px;font-size:13px}
-.contact-panel span{font-size:11px;color:#dbeafe}
+body{margin:0;padding:30px 16px;background:#e8eef6;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.page{max-width:820px;margin:auto}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-bottom:15px}
+.actions a,.actions button{display:inline-block;border:1px solid #cbd8e7;border-radius:5px;padding:12px 17px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.actions button{background:var(--ink);border-color:var(--ink);color:#fff}
+.document{position:relative;background:#fff;overflow:hidden;box-shadow:0 22px 65px #18395b26;border:1px solid #d4deea}
+.document:before{content:"";position:absolute;top:0;right:0;width:230px;height:230px;background:#eaf3ff;clip-path:polygon(100% 0,100% 100%,0 0);z-index:0}
+.document:after{content:"";position:absolute;right:0;top:0;width:165px;height:165px;background:#1768bd;clip-path:polygon(100% 0,100% 100%,0 0);opacity:.13;z-index:0}
+.topline{height:10px;background:linear-gradient(90deg,#0b2341 0 58%,#1768bd 58% 83%,#78baf2 83%)}
+.content{position:relative;z-index:1;padding:42px 48px 34px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:26px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:92px;height:92px;object-fit:contain}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:1.1px;line-height:1.25}
+.brand-sub{margin-top:6px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.5px}
+.doc-code{text-align:right;font-size:9px;line-height:1.8;color:var(--muted);font-weight:800;letter-spacing:1.3px}
+.doc-code b{display:block;color:var(--blue);font-size:12px}
+.title-row{display:flex;align-items:center;gap:15px;margin:30px 0 8px}
+.title-mark{width:8px;height:44px;background:var(--blue);clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)}
+h1{margin:0;color:var(--ink);font-size:24px;letter-spacing:.8px;line-height:1.2}
+.subtitle{margin:0 0 25px 23px;color:var(--muted);font-size:12px;line-height:1.6}
+.reference{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:20px 23px;background:var(--ink);color:#fff;overflow:hidden}
+.reference:after{content:"";position:absolute;right:100px;top:-42px;width:130px;height:130px;border:1px solid #ffffff35;transform:rotate(45deg)}
+.ref-label{display:block;color:#a9c9eb;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.ref-number{display:block;margin-top:7px;font-size:29px;font-weight:900;letter-spacing:1.2px}
+.status{position:relative;z-index:1;padding:9px 12px;border:1px solid #9bd8b5;color:#b8f1ce;font-size:9px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.section-head{display:flex;align-items:center;gap:10px;margin:29px 0 12px;color:var(--blue);font-size:10px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+.section-head:after{content:"";height:1px;flex:1;background:var(--line)}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.data-card{position:relative;min-height:73px;padding:13px 15px;border:1px solid var(--line);background:#fbfdff}
+.data-card:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:#b8d8f8}
+.data-label{display:block;margin-bottom:7px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.data-value{display:block;color:var(--ink);font-size:13px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.verification{display:grid;grid-template-columns:1fr 112px;gap:20px;align-items:center;margin-top:23px;padding:17px 19px;border:1px solid #cbdced;background:#f3f8fe}
+.verify-title{margin:0 0 7px;font-size:12px;font-weight:900;letter-spacing:.8px;color:var(--ink)}
+.verify-copy{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.qr{width:108px;height:108px;padding:6px;background:#fff;border:1px solid #d7e1ed}
+.notice{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-top:19px;padding:15px 17px;border:1px solid #e2d7b8;background:#fffdf7}
+.notice-icon{display:grid;place-items:center;width:30px;height:30px;background:#f3e9c9;color:#765b19;font-weight:900;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.notice strong{display:block;margin-bottom:5px;color:#6f561b;font-size:11px;letter-spacing:.5px}
+.notice p{margin:0;color:#6f6651;font-size:10px;line-height:1.6}
+.next{margin-top:22px}
+.next-title{margin:0 0 12px;color:var(--ink);font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:#f5f8fc;border:1px solid #e4ebf3}
+.step-num{flex:0 0 24px;height:24px;display:grid;place-items:center;background:#dcecff;color:#155b9f;font-size:10px;font-weight:900;transform:rotate(45deg)}
+.step-num span{transform:rotate(-45deg)}
+.step p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.step b{display:block;margin-bottom:3px;color:var(--ink);font-size:10px}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:15px 18px;background:#eaf2fb;border-left:5px solid var(--blue)}
+.contact b{display:block;margin-bottom:4px;color:var(--ink);font-size:11px}
+.contact small{color:var(--muted);font-size:10px}
 .contact-links{display:flex;flex-direction:column;gap:5px;text-align:right}
-.contact-links a{color:#fff;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
-.doc-meta{margin-top:15px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;color:#7b8da4;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.doc-meta span{padding:5px 8px;border:1px solid #e2eaf3;border-radius:5px;background:#fbfdff}
-.qr-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:17px;border:1px solid #dce7f3;border-radius:12px;background:linear-gradient(135deg,#f8fbff,#eef5ff)}.qr-copy{color:#526780;font-size:12px;line-height:1.6}.qr-copy strong{display:block;margin-bottom:5px;color:var(--navy);font-size:13px}.qr-image{width:112px;height:112px;padding:7px;border:1px solid #dce5ef;border-radius:9px;background:#fff}.footer{margin-top:25px;padding-top:17px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px;line-height:1.6}.footer-mark{display:inline-block;margin-top:9px;padding:5px 12px;border:1px solid #d8e7f8;border-radius:5px;color:#245b99;font-size:9px;font-weight:800;letter-spacing:1.5px}
-@media(max-width:560px){body{padding:12px 8px}.inner{padding:25px 18px}.org{font-size:18px}.heading{font-size:19px}.ref-number{font-size:22px}.ref-panel{padding:15px;align-items:flex-start;flex-direction:column}.details td{padding:12px 6px;font-size:13px}.details td:first-child{width:42%}.toolbar{padding:0 2px}.qr-panel{gap:10px;padding:13px}.qr-image{width:94px;height:94px}.next-steps{grid-template-columns:1fr}.contact-panel{align-items:flex-start;flex-direction:column}.contact-links{text-align:left}}
-@media print{body{padding:0;background:#fff}.page{max-width:none}.toolbar{display:none}.sheet{border:0;border-radius:0;box-shadow:none}.top-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ref-panel,.status,.notice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.inner{padding:28px 36px}}
+.contact-links a{color:var(--blue);font-size:11px;font-weight:800;text-decoration:none}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:9px;line-height:1.6}
+.footer strong{color:var(--ink);letter-spacing:1px}
+.footer-seal{width:42px;height:42px;display:grid;place-items:center;border:2px solid #c8d9eb;border-radius:50%;color:var(--blue);font-size:8px;font-weight:900;letter-spacing:.5px;transform:rotate(-12deg)}
+@media(max-width:600px){body{padding:10px 7px}.content{padding:25px 18px}.logo{width:65px;height:65px}.brand{gap:10px}.brand-name{font-size:15px}.brand-sub{font-size:8px;letter-spacing:.8px}.doc-code{font-size:8px}.doc-code b{font-size:10px}.header{gap:8px}.title-row{margin-top:23px}h1{font-size:19px}.subtitle{margin-left:18px}.reference{padding:16px;gap:8px}.ref-number{font-size:23px}.status{padding:8px;font-size:8px}.data-grid{grid-template-columns:1fr}.data-card{min-height:65px}.verification{grid-template-columns:1fr 90px;gap:10px;padding:12px}.qr{width:88px;height:88px}.steps{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.contact-links{text-align:left}.footer{align-items:flex-start}.actions{padding:0 2px}}
+@media print{body{padding:0;background:#fff}.actions{display:none}.page{max-width:none}.document{box-shadow:none;border:0}.content{padding:28px 36px}.topline,.reference,.status,.notice,.step-num{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
-<body>
-<main class="page">
-<div class="toolbar">
-<a href="/">Back to registration</a>
-<button type="button" onclick="window.print()">Download / Print PDF</button>
-</div>
-<article class="sheet">
-<div class="top-band"></div>
-<div class="inner">
+<body><main class="page">
+<div class="actions"><a href="/">Back to registration</a><button type="button" onclick="window.print()">Download / Print PDF</button></div>
+<article class="document"><div class="topline"></div><div class="content">
 <header class="header">
-<img class="logo" src="/global-scholarship-hub-logo.svg" alt="Global Scholarship Hub official logo">
-<p class="org">GLOBAL SCHOLARSHIP HUB</p>
-<p class="tagline">SCHOLARSHIP INFORMATION &amp; STUDENT GUIDANCE</p><span class="eyebrow"><span class="seal">✓</span>OFFICIAL REGISTRATION RECORD</span>
+<div class="brand"><img class="logo" src="/global-scholarship-hub-logo.svg" alt="Global Scholarship Hub logo"><div><div class="brand-name">GLOBAL SCHOLARSHIP HUB</div><div class="brand-sub">SCHOLARSHIP INFORMATION &amp; STUDENT GUIDANCE</div></div></div>
+<div class="doc-code">DOCUMENT CLASS<b>REGISTRATION RECORD</b>REFERENCE COPY</div>
 </header>
-<h1 class="heading">REGISTRATION ACKNOWLEDGEMENT</h1>
-<p class="intro">This document acknowledges that your student registration details have been received by GSH.</p>
-<section class="ref-panel" aria-label="Registration reference">
-<div><span class="ref-label">Your GSH reference number</span><span class="ref-number">{{ "GSH" ~ applicant.id }}</span></div>
-<span class="status">SUBMISSION RECEIVED</span>
+<div class="title-row"><span class="title-mark"></span><h1>REGISTRATION ACKNOWLEDGEMENT</h1></div>
+<p class="subtitle">Formal confirmation that your student registration details have been received by Global Scholarship Hub.</p>
+<section class="reference"><div><span class="ref-label">UNIQUE GSH REGISTRATION NUMBER</span><span class="ref-number">{{ "GSH" ~ applicant.id }}</span></div><span class="status">● &nbsp; RECEIVED</span></section>
+<div class="section-head">01 &nbsp; Student identity</div>
+<section class="data-grid">
+<div class="data-card"><span class="data-label">Full legal name</span><span class="data-value">{{ applicant.first_name }} {{ applicant.second_name }}</span></div>
+<div class="data-card"><span class="data-label">Contact number</span><span class="data-value">{{ applicant.phone }}</span></div>
+<div class="data-card"><span class="data-label">Date registered</span><span class="data-value">{{ registered_at }}</span></div>
+<div class="data-card"><span class="data-label">Record category</span><span class="data-value">Student registration</span></div>
 </section>
-<section class="qr-panel" aria-label="Receipt QR verification"><div class="qr-copy"><strong>Scan to open this receipt</strong>Use your phone camera to scan this code and reopen this exact GSH acknowledgement. Keep your reference number safe.</div><img class="qr-image" src="{{ qr_image }}" alt="QR code linking to this registration acknowledgement"></section>
-<p class="section-title">Student information</p>
-<table class="details">
-<tr><td>Full name</td><td>{{ applicant.first_name }} {{ applicant.second_name }}</td></tr>
-<tr><td>Phone number</td><td>{{ applicant.phone }}</td></tr>
-<tr><td>Registration date</td><td>{{ registered_at }}</td></tr>
-</table>
-<p class="section-title">Scholarship application</p>
-<table class="details">
-<tr><td>Country applied to</td><td>{{ applicant.country }}</td></tr>
-<tr><td>Scholarship programme</td><td>{{ applicant.program }}</td></tr>
-<tr><td>Study level</td><td>{{ applicant.degree }}</td></tr>
-<tr><td>Payment verification</td><td>{{ applicant.payment_status }}</td></tr>
-</table>
-<div class="notice">
-<strong>Important information</strong>
-This acknowledgement confirms receipt of your registration details only. It is not proof of payment verification, scholarship selection, admission, or an award. Any payment status shown above remains subject to confirmation by Global Scholarship Hub.
-</div>
-<section class="next-panel" aria-label="What happens next">
-<h2 class="next-heading">What happens next?</h2>
-<div class="next-steps">
-<div class="next-step"><span class="step-no">1</span><div><strong>Keep your reference</strong>Save this receipt so you can identify your registration when contacting GSH.</div></div>
-<div class="next-step"><span class="step-no">2</span><div><strong>Watch for updates</strong>Check the phone number you registered with for any follow-up message.</div></div>
-<div class="next-step"><span class="step-no">3</span><div><strong>Prepare your documents</strong>Keep your academic certificates and other supporting documents ready.</div></div>
-<div class="next-step"><span class="step-no">4</span><div><strong>Follow official guidance</strong>Use only the scholarship links and instructions shared through trusted official sources.</div></div>
-</div>
+<div class="section-head">02 &nbsp; Scholarship application</div>
+<section class="data-grid">
+<div class="data-card"><span class="data-label">Destination country</span><span class="data-value">{{ applicant.country }}</span></div>
+<div class="data-card"><span class="data-label">Programme applied for</span><span class="data-value">{{ applicant.program }}</span></div>
+<div class="data-card"><span class="data-label">Level of study</span><span class="data-value">{{ applicant.degree }}</span></div>
+<div class="data-card"><span class="data-label">Payment verification</span><span class="data-value">{{ applicant.payment_status }}</span></div>
 </section>
-<section class="contact-panel" aria-label="GSH contact information">
-<div><strong>Need help with your registration?</strong><span>Contact the Global Scholarship Hub team.</span></div>
-<div class="contact-links"><a href="https://wa.me/2206621710">WhatsApp: 662 1710</a><a href="https://wa.me/2206639492">WhatsApp: 663 9492</a></div>
-</section>
-<div class="doc-meta"><span>Digital acknowledgement</span><span>•</span><span>Keep for your records</span></div>
-<footer class="footer">
-<strong>GLOBAL SCHOLARSHIP HUB (GSH)</strong><br>
-Keep this acknowledgement and quote your GSH reference number when contacting the team.<br><span class="footer-mark">GLOBAL SCHOLARSHIP HUB · GSH</span>
-</footer>
-</div>
-</article>
-</main>
-</body>
-</html>
+<section class="verification"><div><h2 class="verify-title">DIGITAL RECORD VERIFICATION</h2><p class="verify-copy">Scan this QR code with your phone camera to reopen this exact acknowledgement. Keep your GSH number available whenever you contact the team.</p></div><img class="qr" src="{{ qr_image }}" alt="QR code linking to this acknowledgement"></section>
+<section class="notice"><div class="notice-icon">!</div><div><strong>IMPORTANT — PLEASE READ</strong><p>This document confirms receipt of registration details only. It is not proof of completed payment verification, scholarship selection, university admission, or a scholarship award. Any payment status remains subject to confirmation by Global Scholarship Hub.</p></div></section>
+<section class="next"><h2 class="next-title">03 &nbsp; After registration</h2><div class="steps">
+<div class="step"><div class="step-num"><span>1</span></div><p><b>Keep this record</b>Save the acknowledgement and your unique GSH number.</p></div>
+<div class="step"><div class="step-num"><span>2</span></div><p><b>Monitor your contact</b>Check the phone number provided for official follow-up.</p></div>
+<div class="step"><div class="step-num"><span>3</span></div><p><b>Prepare documents</b>Keep academic certificates and supporting documents ready.</p></div>
+<div class="step"><div class="step-num"><span>4</span></div><p><b>Use trusted sources</b>Follow official scholarship links and verified instructions.</p></div>
+</div></section>
+<section class="contact"><div><b>GLOBAL SCHOLARSHIP HUB — SUPPORT DESK</b><small>For registration enquiries and assistance</small></div><div class="contact-links"><a href="https://wa.me/2206621710">WhatsApp: 662 1710</a><a href="https://wa.me/2206639492">WhatsApp: 663 9492</a></div></section>
+<footer class="footer"><div><strong>GLOBAL SCHOLARSHIP HUB (GSH)</strong><br>Keep this document for your personal records.<br>Quote your GSH reference number when making enquiries.</div><div class="footer-seal">GSH<br>RECORD</div></footer>
+</div></article></main></body></html>
 """, applicant=applicant, registered_at=registered_at, qr_image=qr_image)
 
 
