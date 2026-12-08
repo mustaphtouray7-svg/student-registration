@@ -587,3 +587,5 @@ def delete_applicant(applicant_id):
 
 if __name__ == "__main__":
     app.run(debug=False)
+
+# Receipt export actions: direct PDF download, PNG image save, and browser printing.
