@@ -64,6 +64,12 @@ with app.app_context():
     db.create_all()
 
 
+def receipt_signature(applicant_id):
+    """Create a tamper-resistant public link for one registration acknowledgement."""
+    payload = f"gsh-registration-receipt:{applicant_id}".encode("utf-8")
+    return hmac.new(app.config["SECRET_KEY"].encode("utf-8"), payload, "sha256").hexdigest()
+
+
 def csrf_token():
     token = session.get("_csrf_token")
     if not token:
@@ -112,7 +118,7 @@ def register():
         ))
         db.session.commit()
 
-    message = error = None
+    message = error = receipt_url = None
     wave_base_url = os.environ.get("WAVE_PAYMENT_URL", "").strip()
     selected_degree = ""
 
@@ -167,6 +173,7 @@ def register():
                 db.session.add(applicant)
                 db.session.commit()
                 message = f"Your registration has been received successfully. Your Global Scholarship Hub number is GSH{applicant.id}."
+                receipt_url = url_for("registration_receipt", applicant_id=applicant.id, token=receipt_signature(applicant.id))
     wave_url = payment_url_for_degree(selected_degree)
     return render_template_string("""
 <!doctype html>
@@ -203,7 +210,7 @@ button{width:100%;margin-top:24px;padding:15px;border:0;border-radius:9px;backgr
 <h1>Applicant Registration</h1>
 <p class="intro">This form is for students who have already applied for a scholarship. Please enter your details carefully.</p></header>
 <div class="form-content">
-{% if message %}<div class="notice success" role="status">{{message}}</div>{% endif %}
+{% if message %}<div class="notice success" role="status">{{message}}<p><a class="receipt-link" href="{{receipt_url}}">View and download your registration receipt (PDF)</a></p></div>{% endif %}
 {% if error %}<div class="notice error" role="alert">{{error}}</div>{% endif %}
 <form method="POST" action="/">
 <input type="hidden" name="_csrf_token" value="{{token}}">
@@ -252,7 +259,64 @@ button{width:100%;margin-top:24px;padding:15px;border:0;border-radius:9px;backgr
 })();
 </script>
 </body></html>
-""", message=message, error=error, token=csrf_token(), wave_url=wave_url)
+""", message=message, error=error, receipt_url=receipt_url, token=csrf_token(), wave_url=wave_url)
+
+
+@app.route("/receipt/<int:applicant_id>")
+def registration_receipt(applicant_id):
+    supplied_token = request.args.get("token", "")
+    expected_token = receipt_signature(applicant_id)
+    if not supplied_token or not hmac.compare_digest(supplied_token, expected_token):
+        return "Receipt link is invalid or incomplete.", 404
+
+    applicant = db.session.get(ScholarshipApplicant, applicant_id)
+    if applicant is None:
+        return "Registration receipt not found.", 404
+
+    registered_at = applicant.created_at.strftime("%d %B %Y, %H:%M UTC") if applicant.created_at else "Date unavailable"
+    return render_template_string("""
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registration Acknowledgement | Global Scholarship Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#eef3f9;color:#17243a;font-family:Arial,sans-serif}
+.receipt{max-width:720px;margin:20px auto;background:#fff;border:1px solid #dce5ef;border-radius:16px;padding:34px;box-shadow:0 12px 35px #19468214}
+.brand{text-align:center;color:#1456a0;font-size:22px;font-weight:800;letter-spacing:.5px}
+.subtitle{text-align:center;color:#52647a;margin:8px 0 22px}
+.status{padding:12px;border-radius:9px;background:#e8f7ed;color:#176334;text-align:center;font-weight:800}
+table{width:100%;border-collapse:collapse;margin:22px 0}
+td{padding:13px 8px;border-bottom:1px solid #e7edf4;vertical-align:top}
+td:first-child{width:42%;font-weight:700;color:#52647a}
+.note{padding:14px;background:#fff8e8;border:1px solid #f1dfb4;border-radius:9px;line-height:1.5;font-size:13px}
+.actions{display:flex;gap:12px;justify-content:center;margin:24px auto 0}
+button,a.back{border:0;border-radius:9px;padding:13px 18px;background:#1768bd;color:#fff;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
+.back{background:#e8eef6!important;color:#1456a0!important}
+@media(max-width:520px){body{padding:10px}.receipt{padding:20px 16px;margin:10px auto}.brand{font-size:19px}.actions{flex-direction:column}button,a.back{text-align:center}}
+@media print{body{padding:0;background:#fff}.receipt{margin:0 auto;box-shadow:none;border:0;max-width:none}.actions{display:none}.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<main class="receipt">
+<div class="brand">GLOBAL SCHOLARSHIP HUB</div>
+<h1 style="text-align:center;font-size:21px;margin:10px 0">STUDENT REGISTRATION ACKNOWLEDGEMENT</h1>
+<p class="subtitle">Official confirmation that your registration details were submitted</p>
+<div class="status">REGISTRATION RECEIVED · {{ "GSH" ~ applicant.id }}</div>
+<table>
+<tr><td>GSH Registration Number</td><td><strong>{{ "GSH" ~ applicant.id }}</strong></td></tr>
+<tr><td>Student Name</td><td>{{ applicant.first_name }} {{ applicant.second_name }}</td></tr>
+<tr><td>Phone Number</td><td>{{ applicant.phone }}</td></tr>
+<tr><td>Country Applied To</td><td>{{ applicant.country }}</td></tr>
+<tr><td>Scholarship Programme</td><td>{{ applicant.program }}</td></tr>
+<tr><td>Degree Level</td><td>{{ applicant.degree }}</td></tr>
+<tr><td>Registration Date</td><td>{{ registered_at }}</td></tr>
+<tr><td>Payment Verification</td><td><strong>{{ applicant.payment_status }}</strong></td></tr>
+</table>
+<div class="note"><strong>Important:</strong> This document confirms receipt of your registration submission. It is not proof that payment has been verified or that a scholarship, admission, or award has been granted. Payment status remains subject to verification by Global Scholarship Hub.</div>
+<div class="actions">
+<button type="button" onclick="window.print()">Download / Print PDF</button>
+<a class="back" href="/">Back to registration</a>
+</div>
+</main></body></html>
+""", applicant=applicant, registered_at=registered_at)
 
 
 @app.route("/pay")
