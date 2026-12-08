@@ -1,5 +1,9 @@
+import base64
 import hmac
+import io
 import os
+
+import qrcode
 import secrets
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from functools import wraps
@@ -274,6 +278,12 @@ def registration_receipt(applicant_id):
         return "Registration acknowledgement not found.", 404
 
     registered_at = applicant.created_at.strftime("%d %B %Y, %H:%M UTC") if applicant.created_at else "Date unavailable"
+    qr = qrcode.QRCode(version=1, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=7, border=2)
+    qr.add_data(request.url)
+    qr.make(fit=True)
+    qr_buffer = io.BytesIO()
+    qr.make_image(fill_color="#12345b", back_color="white").save(qr_buffer, format="PNG")
+    qr_image = "data:image/png;base64," + base64.b64encode(qr_buffer.getvalue()).decode("ascii")
     return render_template_string("""
 <!doctype html>
 <html lang="en">
@@ -284,13 +294,13 @@ def registration_receipt(applicant_id):
 <style>
 :root{--navy:#12345b;--blue:#1768bd;--pale:#edf4fc;--ink:#17243a;--muted:#64748b;--line:#e3eaf3}
 *{box-sizing:border-box}
-body{margin:0;padding:28px 16px;background:#edf2f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{margin:0;padding:28px 16px;background:radial-gradient(circle at 12% 4%,#dceaff 0,transparent 30%),#edf2f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 .page{max-width:760px;margin:0 auto}
 .toolbar{display:flex;justify-content:flex-end;gap:10px;margin:0 0 14px}
 .toolbar button,.toolbar a{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:700;cursor:pointer}
 .toolbar a{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.sheet{position:relative;overflow:hidden;background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 16px 42px #173b6418}
-.top-band{height:9px;background:linear-gradient(90deg,#12345b,#1768bd,#65a6e8)}
+.sheet{position:relative;overflow:hidden;background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 20px 55px #173b6422}.sheet:after{content:"GSH";position:absolute;right:-12px;bottom:135px;font-size:116px;font-weight:900;letter-spacing:5px;color:#12345b;opacity:.025;transform:rotate(-18deg);pointer-events:none}
+.top-band{height:12px;background:linear-gradient(90deg,#0c2444,#1768bd 55%,#82b8f0)}.eyebrow{display:inline-block;margin-top:15px;padding:6px 11px;border:1px solid #c9dafa;border-radius:999px;background:#f2f7ff;color:#245b99;font-size:10px;font-weight:800;letter-spacing:1.1px}.seal{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:6px;border-radius:50%;background:#e6f5ec;color:#177344;font-size:15px;vertical-align:middle}
 .inner{padding:34px 42px 38px}
 .header{text-align:center;padding-bottom:25px;border-bottom:1px solid var(--line)}
 .logo{display:block;width:104px;height:104px;object-fit:contain;margin:0 auto 10px}
@@ -309,8 +319,8 @@ body{margin:0;padding:28px 16px;background:#edf2f8;color:var(--ink);font-family:
 .details td:last-child{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 .notice{margin-top:24px;padding:16px 18px;border:1px solid #dce7f3;border-left:4px solid var(--blue);border-radius:9px;background:#f8fbff;color:#43566d;font-size:12px;line-height:1.65}
 .notice strong{display:block;margin-bottom:4px;color:var(--navy);font-size:13px}
-.footer{margin-top:25px;padding-top:17px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
-@media(max-width:560px){body{padding:12px 8px}.inner{padding:25px 18px}.org{font-size:18px}.heading{font-size:19px}.ref-number{font-size:22px}.ref-panel{padding:15px;align-items:flex-start;flex-direction:column}.details td{padding:12px 6px;font-size:13px}.details td:first-child{width:42%}.toolbar{padding:0 2px}}
+.qr-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:17px;border:1px solid #dce7f3;border-radius:12px;background:linear-gradient(135deg,#f8fbff,#eef5ff)}.qr-copy{color:#526780;font-size:12px;line-height:1.6}.qr-copy strong{display:block;margin-bottom:5px;color:var(--navy);font-size:13px}.qr-image{width:112px;height:112px;padding:7px;border:1px solid #dce5ef;border-radius:9px;background:#fff}.footer{margin-top:25px;padding-top:17px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px;line-height:1.6}.footer-mark{display:inline-block;margin-top:9px;padding:5px 12px;border:1px solid #d8e7f8;border-radius:5px;color:#245b99;font-size:9px;font-weight:800;letter-spacing:1.5px}
+@media(max-width:560px){body{padding:12px 8px}.inner{padding:25px 18px}.org{font-size:18px}.heading{font-size:19px}.ref-number{font-size:22px}.ref-panel{padding:15px;align-items:flex-start;flex-direction:column}.details td{padding:12px 6px;font-size:13px}.details td:first-child{width:42%}.toolbar{padding:0 2px}.qr-panel{gap:10px;padding:13px}.qr-image{width:94px;height:94px}}
 @media print{body{padding:0;background:#fff}.page{max-width:none}.toolbar{display:none}.sheet{border:0;border-radius:0;box-shadow:none}.top-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ref-panel,.status,.notice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.inner{padding:28px 36px}}
 </style>
 </head>
@@ -326,7 +336,7 @@ body{margin:0;padding:28px 16px;background:#edf2f8;color:var(--ink);font-family:
 <header class="header">
 <img class="logo" src="/global-scholarship-hub-logo.svg" alt="Global Scholarship Hub official logo">
 <p class="org">GLOBAL SCHOLARSHIP HUB</p>
-<p class="tagline">SCHOLARSHIP INFORMATION &amp; STUDENT GUIDANCE</p>
+<p class="tagline">SCHOLARSHIP INFORMATION &amp; STUDENT GUIDANCE</p><span class="eyebrow"><span class="seal">✓</span>OFFICIAL REGISTRATION RECORD</span>
 </header>
 <h1 class="heading">REGISTRATION ACKNOWLEDGEMENT</h1>
 <p class="intro">This document acknowledges that your student registration details have been received by GSH.</p>
@@ -334,6 +344,7 @@ body{margin:0;padding:28px 16px;background:#edf2f8;color:var(--ink);font-family:
 <div><span class="ref-label">Your GSH reference number</span><span class="ref-number">{{ "GSH" ~ applicant.id }}</span></div>
 <span class="status">SUBMISSION RECEIVED</span>
 </section>
+<section class="qr-panel" aria-label="Receipt QR verification"><div class="qr-copy"><strong>Scan to open this receipt</strong>Use your phone camera to scan this code and reopen this exact GSH acknowledgement. Keep your reference number safe.</div><img class="qr-image" src="{{ qr_image }}" alt="QR code linking to this registration acknowledgement"></section>
 <p class="section-title">Student information</p>
 <table class="details">
 <tr><td>Full name</td><td>{{ applicant.first_name }} {{ applicant.second_name }}</td></tr>
@@ -353,14 +364,14 @@ This acknowledgement confirms receipt of your registration details only. It is n
 </div>
 <footer class="footer">
 <strong>GLOBAL SCHOLARSHIP HUB (GSH)</strong><br>
-Keep this acknowledgement and quote your GSH reference number when contacting the team.
+Keep this acknowledgement and quote your GSH reference number when contacting the team.<br><span class="footer-mark">GLOBAL SCHOLARSHIP HUB · GSH</span>
 </footer>
 </div>
 </article>
 </main>
 </body>
 </html>
-""", applicant=applicant, registered_at=registered_at)
+""", applicant=applicant, registered_at=registered_at, qr_image=qr_image)
 
 
 @app.route("/pay")
