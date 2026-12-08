@@ -393,27 +393,35 @@ h1{margin:0;color:var(--ink);font-size:24px;letter-spacing:.8px;line-height:1.2}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 async function captureReceipt(){
+  if(typeof window.html2canvas!=="function") throw new Error("Receipt image library did not load");
   const receipt=document.querySelector(".document");
-  const canvas=await html2canvas(receipt,{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false});
-  return canvas;
+  return await window.html2canvas(receipt,{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false});
+}
+function saveBlob(blob,filename){
+  if(!blob) throw new Error("The file could not be created");
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download=filename;link.style.display="none";
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 async function downloadReceipt(){
   const button=document.querySelector(".download-btn");
   try{
     button.disabled=true;button.textContent="Preparing PDF…";
     const canvas=await captureReceipt();
+    if(!window.jspdf||!window.jspdf.jsPDF) throw new Error("PDF library did not load");
     const image=canvas.toDataURL("image/jpeg",0.96);
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-    const pageWidth=pdf.internal.pageSize.getWidth();
-    const pageHeight=pdf.internal.pageSize.getHeight();
+    const pageWidth=pdf.internal.pageSize.getWidth(),pageHeight=pdf.internal.pageSize.getHeight();
     const imageHeight=canvas.height*pageWidth/canvas.width;
-    let heightLeft=imageHeight,position=0;
+    let remaining=imageHeight,position=0;
     pdf.addImage(image,"JPEG",0,position,pageWidth,imageHeight,undefined,"FAST");
-    heightLeft-=pageHeight;
-    while(heightLeft>0){position-=pageHeight;pdf.addPage();pdf.addImage(image,"JPEG",0,position,pageWidth,imageHeight,undefined,"FAST");heightLeft-=pageHeight;}
-    pdf.save("GSH-Registration-Acknowledgement.pdf");
-  }catch(error){alert("The PDF could not be created. Please check your internet connection and try again.");}
+    remaining-=pageHeight;
+    while(remaining>0){position-=pageHeight;pdf.addPage();pdf.addImage(image,"JPEG",0,position,pageWidth,imageHeight,undefined,"FAST");remaining-=pageHeight;}
+    const blob=pdf.output("blob");
+    saveBlob(blob,"GSH-Registration-Acknowledgement.pdf");
+  }catch(error){console.error(error);alert("PDF download failed. Please reload the receipt and try again.");}
   finally{button.disabled=false;button.textContent="Download as PDF";}
 }
 async function saveReceiptImage(){
@@ -421,13 +429,9 @@ async function saveReceiptImage(){
   try{
     button.disabled=true;button.textContent="Preparing image…";
     const canvas=await captureReceipt();
-    canvas.toBlob(blob=>{
-      if(!blob){alert("The image could not be created.");return;}
-      const url=URL.createObjectURL(blob),link=document.createElement("a");
-      link.href=url;link.download="GSH-Registration-Acknowledgement.png";
-      document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
-    },"image/png");
-  }catch(error){alert("The image could not be saved. Please check your internet connection and try again.");}
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+    saveBlob(blob,"GSH-Registration-Acknowledgement.png");
+  }catch(error){console.error(error);alert("Image download failed. Please reload the receipt and try again.");}
   finally{button.disabled=false;button.textContent="Save as Image";}
 }
 function printReceipt(){window.print();}
