@@ -319,8 +319,21 @@ body{margin:0;padding:28px 16px;background:radial-gradient(circle at 12% 4%,#dce
 .details td:last-child{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 .notice{margin-top:24px;padding:16px 18px;border:1px solid #dce7f3;border-left:4px solid var(--blue);border-radius:9px;background:#f8fbff;color:#43566d;font-size:12px;line-height:1.65}
 .notice strong{display:block;margin-bottom:4px;color:var(--navy);font-size:13px}
+.next-panel{margin-top:20px;padding:18px 19px;border:1px solid #dce7f3;border-radius:12px;background:#fff}
+.next-heading{margin:0 0 13px;color:var(--navy);font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.next-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next-step{display:flex;gap:10px;align-items:flex-start;padding:11px;border-radius:9px;background:#f5f8fc;color:#526780;font-size:11px;line-height:1.55}
+.step-no{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#e1efff;color:#1456a0;font-size:11px;font-weight:800}
+.next-step strong{display:block;margin-bottom:3px;color:#183b63;font-size:12px}
+.contact-panel{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;padding:15px 17px;border-radius:11px;background:linear-gradient(110deg,#102f54,#1a5d9f);color:#fff}
+.contact-panel strong{display:block;margin-bottom:4px;font-size:13px}
+.contact-panel span{font-size:11px;color:#dbeafe}
+.contact-links{display:flex;flex-direction:column;gap:5px;text-align:right}
+.contact-links a{color:#fff;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+.doc-meta{margin-top:15px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;color:#7b8da4;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.doc-meta span{padding:5px 8px;border:1px solid #e2eaf3;border-radius:5px;background:#fbfdff}
 .qr-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:17px;border:1px solid #dce7f3;border-radius:12px;background:linear-gradient(135deg,#f8fbff,#eef5ff)}.qr-copy{color:#526780;font-size:12px;line-height:1.6}.qr-copy strong{display:block;margin-bottom:5px;color:var(--navy);font-size:13px}.qr-image{width:112px;height:112px;padding:7px;border:1px solid #dce5ef;border-radius:9px;background:#fff}.footer{margin-top:25px;padding-top:17px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px;line-height:1.6}.footer-mark{display:inline-block;margin-top:9px;padding:5px 12px;border:1px solid #d8e7f8;border-radius:5px;color:#245b99;font-size:9px;font-weight:800;letter-spacing:1.5px}
-@media(max-width:560px){body{padding:12px 8px}.inner{padding:25px 18px}.org{font-size:18px}.heading{font-size:19px}.ref-number{font-size:22px}.ref-panel{padding:15px;align-items:flex-start;flex-direction:column}.details td{padding:12px 6px;font-size:13px}.details td:first-child{width:42%}.toolbar{padding:0 2px}.qr-panel{gap:10px;padding:13px}.qr-image{width:94px;height:94px}}
+@media(max-width:560px){body{padding:12px 8px}.inner{padding:25px 18px}.org{font-size:18px}.heading{font-size:19px}.ref-number{font-size:22px}.ref-panel{padding:15px;align-items:flex-start;flex-direction:column}.details td{padding:12px 6px;font-size:13px}.details td:first-child{width:42%}.toolbar{padding:0 2px}.qr-panel{gap:10px;padding:13px}.qr-image{width:94px;height:94px}.next-steps{grid-template-columns:1fr}.contact-panel{align-items:flex-start;flex-direction:column}.contact-links{text-align:left}}
 @media print{body{padding:0;background:#fff}.page{max-width:none}.toolbar{display:none}.sheet{border:0;border-radius:0;box-shadow:none}.top-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ref-panel,.status,.notice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.inner{padding:28px 36px}}
 </style>
 </head>
@@ -362,6 +375,20 @@ body{margin:0;padding:28px 16px;background:radial-gradient(circle at 12% 4%,#dce
 <strong>Important information</strong>
 This acknowledgement confirms receipt of your registration details only. It is not proof of payment verification, scholarship selection, admission, or an award. Any payment status shown above remains subject to confirmation by Global Scholarship Hub.
 </div>
+<section class="next-panel" aria-label="What happens next">
+<h2 class="next-heading">What happens next?</h2>
+<div class="next-steps">
+<div class="next-step"><span class="step-no">1</span><div><strong>Keep your reference</strong>Save this receipt so you can identify your registration when contacting GSH.</div></div>
+<div class="next-step"><span class="step-no">2</span><div><strong>Watch for updates</strong>Check the phone number you registered with for any follow-up message.</div></div>
+<div class="next-step"><span class="step-no">3</span><div><strong>Prepare your documents</strong>Keep your academic certificates and other supporting documents ready.</div></div>
+<div class="next-step"><span class="step-no">4</span><div><strong>Follow official guidance</strong>Use only the scholarship links and instructions shared through trusted official sources.</div></div>
+</div>
+</section>
+<section class="contact-panel" aria-label="GSH contact information">
+<div><strong>Need help with your registration?</strong><span>Contact the Global Scholarship Hub team.</span></div>
+<div class="contact-links"><a href="https://wa.me/2206621710">WhatsApp: 662 1710</a><a href="https://wa.me/2206639492">WhatsApp: 663 9492</a></div>
+</section>
+<div class="doc-meta"><span>Digital acknowledgement</span><span>•</span><span>Keep for your records</span></div>
 <footer class="footer">
 <strong>GLOBAL SCHOLARSHIP HUB (GSH)</strong><br>
 Keep this acknowledgement and quote your GSH reference number when contacting the team.<br><span class="footer-mark">GLOBAL SCHOLARSHIP HUB · GSH</span>
