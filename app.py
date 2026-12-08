@@ -271,51 +271,95 @@ def registration_receipt(applicant_id):
 
     applicant = db.session.get(ScholarshipApplicant, applicant_id)
     if applicant is None:
-        return "Registration receipt not found.", 404
+        return "Registration acknowledgement not found.", 404
 
     registered_at = applicant.created_at.strftime("%d %B %Y, %H:%M UTC") if applicant.created_at else "Date unavailable"
     return render_template_string("""
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Registration Acknowledgement | Global Scholarship Hub</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSH Registration Acknowledgement</title>
 <style>
+:root{--navy:#12345b;--blue:#1768bd;--pale:#edf4fc;--ink:#17243a;--muted:#64748b;--line:#e3eaf3}
 *{box-sizing:border-box}
-body{margin:0;padding:24px;background:#eef3f9;color:#17243a;font-family:Arial,sans-serif}
-.receipt{max-width:720px;margin:20px auto;background:#fff;border:1px solid #dce5ef;border-radius:16px;padding:34px;box-shadow:0 12px 35px #19468214}
-.brand{text-align:center;color:#1456a0;font-size:22px;font-weight:800;letter-spacing:.5px}
-.subtitle{text-align:center;color:#52647a;margin:8px 0 22px}
-.status{padding:12px;border-radius:9px;background:#e8f7ed;color:#176334;text-align:center;font-weight:800}
-table{width:100%;border-collapse:collapse;margin:22px 0}
-td{padding:13px 8px;border-bottom:1px solid #e7edf4;vertical-align:top}
-td:first-child{width:42%;font-weight:700;color:#52647a}
-.note{padding:14px;background:#fff8e8;border:1px solid #f1dfb4;border-radius:9px;line-height:1.5;font-size:13px}
-.actions{display:flex;gap:12px;justify-content:center;margin:24px auto 0}
-button,a.back{border:0;border-radius:9px;padding:13px 18px;background:#1768bd;color:#fff;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
-.back{background:#e8eef6!important;color:#1456a0!important}
-@media(max-width:520px){body{padding:10px}.receipt{padding:20px 16px;margin:10px auto}.brand{font-size:19px}.actions{flex-direction:column}button,a.back{text-align:center}}
-@media print{body{padding:0;background:#fff}.receipt{margin:0 auto;box-shadow:none;border:0;max-width:none}.actions{display:none}.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body>
-<main class="receipt">
-<div class="brand"><img src="/global-scholarship-hub-logo.svg" alt="Global Scholarship Hub logo" style="display:block;width:112px;height:112px;object-fit:contain;margin:0 auto 10px"><span>GLOBAL SCHOLARSHIP HUB</span></div>
-<h1 style="text-align:center;font-size:21px;margin:10px 0">STUDENT REGISTRATION ACKNOWLEDGEMENT</h1>
-<p class="subtitle">Official confirmation that your registration details were submitted</p>
-<div class="status">REGISTRATION RECEIVED · {{ "GSH" ~ applicant.id }}</div>
-<table>
-<tr><td>GSH Registration Number</td><td><strong>{{ "GSH" ~ applicant.id }}</strong></td></tr>
-<tr><td>Student Name</td><td>{{ applicant.first_name }} {{ applicant.second_name }}</td></tr>
-<tr><td>Phone Number</td><td>{{ applicant.phone }}</td></tr>
-<tr><td>Country Applied To</td><td>{{ applicant.country }}</td></tr>
-<tr><td>Scholarship Programme</td><td>{{ applicant.program }}</td></tr>
-<tr><td>Degree Level</td><td>{{ applicant.degree }}</td></tr>
-<tr><td>Registration Date</td><td>{{ registered_at }}</td></tr>
-<tr><td>Payment Verification</td><td><strong>{{ applicant.payment_status }}</strong></td></tr>
-</table>
-<div class="note"><strong>Important:</strong> This document confirms receipt of your registration submission. It is not proof that payment has been verified or that a scholarship, admission, or award has been granted. Payment status remains subject to verification by Global Scholarship Hub.</div>
-<div class="actions">
+body{margin:0;padding:28px 16px;background:#edf2f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.page{max-width:760px;margin:0 auto}
+.toolbar{display:flex;justify-content:flex-end;gap:10px;margin:0 0 14px}
+.toolbar button,.toolbar a{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:700;cursor:pointer}
+.toolbar a{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.sheet{position:relative;overflow:hidden;background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 16px 42px #173b6418}
+.top-band{height:9px;background:linear-gradient(90deg,#12345b,#1768bd,#65a6e8)}
+.inner{padding:34px 42px 38px}
+.header{text-align:center;padding-bottom:25px;border-bottom:1px solid var(--line)}
+.logo{display:block;width:104px;height:104px;object-fit:contain;margin:0 auto 10px}
+.org{margin:0;color:var(--navy);font-size:21px;font-weight:800;letter-spacing:1px}
+.tagline{margin:6px 0 0;color:var(--muted);font-size:12px;letter-spacing:.7px}
+.heading{margin:26px 0 7px;text-align:center;color:var(--navy);font-size:22px;letter-spacing:.5px}
+.intro{margin:0;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.ref-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:25px 0;padding:18px 20px;background:var(--pale);border:1px solid #d8e7f8;border-radius:12px}
+.ref-label{display:block;color:#526780;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.ref-number{display:block;margin-top:5px;color:var(--navy);font-size:25px;font-weight:800;letter-spacing:.5px}
+.status{flex-shrink:0;padding:9px 12px;border-radius:999px;background:#e4f5eb;color:#176334;font-size:11px;font-weight:800;letter-spacing:.5px}
+.section-title{margin:26px 0 10px;color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.details{width:100%;border-collapse:collapse}
+.details td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+.details td:first-child{width:40%;color:var(--muted);font-weight:700}
+.details td:last-child{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.notice{margin-top:24px;padding:16px 18px;border:1px solid #dce7f3;border-left:4px solid var(--blue);border-radius:9px;background:#f8fbff;color:#43566d;font-size:12px;line-height:1.65}
+.notice strong{display:block;margin-bottom:4px;color:var(--navy);font-size:13px}
+.footer{margin-top:25px;padding-top:17px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:560px){body{padding:12px 8px}.inner{padding:25px 18px}.org{font-size:18px}.heading{font-size:19px}.ref-number{font-size:22px}.ref-panel{padding:15px;align-items:flex-start;flex-direction:column}.details td{padding:12px 6px;font-size:13px}.details td:first-child{width:42%}.toolbar{padding:0 2px}}
+@media print{body{padding:0;background:#fff}.page{max-width:none}.toolbar{display:none}.sheet{border:0;border-radius:0;box-shadow:none}.top-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ref-panel,.status,.notice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.inner{padding:28px 36px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="toolbar">
+<a href="/">Back to registration</a>
 <button type="button" onclick="window.print()">Download / Print PDF</button>
-<a class="back" href="/">Back to registration</a>
 </div>
-</main></body></html>
+<article class="sheet">
+<div class="top-band"></div>
+<div class="inner">
+<header class="header">
+<img class="logo" src="/global-scholarship-hub-logo.svg" alt="Global Scholarship Hub official logo">
+<p class="org">GLOBAL SCHOLARSHIP HUB</p>
+<p class="tagline">SCHOLARSHIP INFORMATION &amp; STUDENT GUIDANCE</p>
+</header>
+<h1 class="heading">REGISTRATION ACKNOWLEDGEMENT</h1>
+<p class="intro">This document acknowledges that your student registration details have been received by GSH.</p>
+<section class="ref-panel" aria-label="Registration reference">
+<div><span class="ref-label">Your GSH reference number</span><span class="ref-number">{{ "GSH" ~ applicant.id }}</span></div>
+<span class="status">SUBMISSION RECEIVED</span>
+</section>
+<p class="section-title">Student information</p>
+<table class="details">
+<tr><td>Full name</td><td>{{ applicant.first_name }} {{ applicant.second_name }}</td></tr>
+<tr><td>Phone number</td><td>{{ applicant.phone }}</td></tr>
+<tr><td>Registration date</td><td>{{ registered_at }}</td></tr>
+</table>
+<p class="section-title">Scholarship application</p>
+<table class="details">
+<tr><td>Country applied to</td><td>{{ applicant.country }}</td></tr>
+<tr><td>Scholarship programme</td><td>{{ applicant.program }}</td></tr>
+<tr><td>Study level</td><td>{{ applicant.degree }}</td></tr>
+<tr><td>Payment verification</td><td>{{ applicant.payment_status }}</td></tr>
+</table>
+<div class="notice">
+<strong>Important information</strong>
+This acknowledgement confirms receipt of your registration details only. It is not proof of payment verification, scholarship selection, admission, or an award. Any payment status shown above remains subject to confirmation by Global Scholarship Hub.
+</div>
+<footer class="footer">
+<strong>GLOBAL SCHOLARSHIP HUB (GSH)</strong><br>
+Keep this acknowledgement and quote your GSH reference number when contacting the team.
+</footer>
+</div>
+</article>
+</main>
+</body>
+</html>
 """, applicant=applicant, registered_at=registered_at)
 
 
