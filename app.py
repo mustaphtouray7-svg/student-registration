@@ -471,15 +471,6 @@ h1{font-size:15px;letter-spacing:.2px}
 <div class="data-card"><span class="data-label">Payment verification</span><span class="data-value">{{ applicant.payment_status }}</span></div>
 </section>
 <section class="verification"><div><h2 class="verify-title">DIGITAL RECORD VERIFICATION</h2><p class="verify-copy">Scan this QR code with your phone camera to reopen this exact acknowledgement. Keep your GSH number available whenever you contact the team.</p></div><img class="qr" src="{{ qr_image }}" alt="QR code linking to this acknowledgement"></section>
-<section class="notice"><div class="notice-icon">!</div><div><strong>IMPORTANT — PLEASE READ</strong><p>This document confirms receipt of registration details only. It is not proof of completed payment verification, scholarship selection, university admission, or a scholarship award. Any payment status remains subject to confirmation by Global Scholarship Hub.</p></div></section>
-<section class="next"><h2 class="next-title">03 &nbsp; After registration</h2><div class="steps">
-<div class="step"><div class="step-num"><span>1</span></div><p><b>Keep this record</b>Save the acknowledgement and your unique GSH number.</p></div>
-<div class="step"><div class="step-num"><span>2</span></div><p><b>Monitor your contact</b>Check the phone number provided for official follow-up.</p></div>
-<div class="step"><div class="step-num"><span>3</span></div><p><b>Prepare documents</b>Keep academic certificates and supporting documents ready.</p></div>
-<div class="step"><div class="step-num"><span>4</span></div><p><b>Use trusted sources</b>Follow official scholarship links and verified instructions.</p></div>
-</div></section>
-<section class="contact"><div><b>GLOBAL SCHOLARSHIP HUB — SUPPORT DESK</b><small>For registration enquiries and assistance</small></div><div class="contact-links"><a href="https://wa.me/2206621710">WhatsApp: 662 1710</a><a href="https://wa.me/2206639492">WhatsApp: 663 9492</a></div></section>
-<footer class="footer"><div><strong>GLOBAL SCHOLARSHIP HUB (GSH)</strong><br>Keep this document for your personal records.<br>Quote your GSH reference number when making enquiries.</div><div class="footer-seal">GSH<br>RECORD</div></footer>
 </div></article></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
