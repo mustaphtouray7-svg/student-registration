@@ -352,10 +352,11 @@ h1{margin:0;color:var(--ink);font-size:24px;letter-spacing:.8px;line-height:1.2}
 .footer-seal{width:42px;height:42px;display:grid;place-items:center;border:2px solid #c8d9eb;border-radius:50%;color:var(--blue);font-size:8px;font-weight:900;letter-spacing:.5px;transform:rotate(-12deg)}
 @media(max-width:600px){body{padding:10px 7px}.content{padding:25px 18px}.logo{width:65px;height:65px}.brand{gap:10px}.brand-name{font-size:15px}.brand-sub{font-size:8px;letter-spacing:.8px}.doc-code{font-size:8px}.doc-code b{font-size:10px}.header{gap:8px}.title-row{margin-top:23px}h1{font-size:19px}.subtitle{margin-left:18px}.reference{padding:16px;gap:8px}.ref-number{font-size:23px}.status{padding:8px;font-size:8px}.data-grid{grid-template-columns:1fr}.data-card{min-height:65px}.verification{grid-template-columns:1fr 90px;gap:10px;padding:12px}.qr{width:88px;height:88px}.steps{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.contact-links{text-align:left}.footer{align-items:flex-start}.actions{padding:0 2px}}
 @media print{body{padding:0;background:#fff}.actions{display:none}.page{max-width:none}.document{box-shadow:none;border:0}.content{padding:28px 36px}.topline,.reference,.status,.notice,.step-num{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.actions .download-btn{background:#1768bd;border-color:#1768bd;color:#fff}.actions .print-btn{background:#fff;border-color:#aebfd2;color:#102b4e}.actions button:hover{filter:brightness(.96)}
 </style>
 </head>
 <body><main class="page">
-<div class="actions"><a href="/">Back to registration</a><button type="button" onclick="window.print()">Download / Print PDF</button></div>
+<div class="actions"><a href="/">Back to registration</a><button type="button" class="download-btn" onclick="downloadReceipt()">Download PDF</button><button type="button" class="print-btn" onclick="printReceipt()">Print Receipt</button></div>
 <article class="document"><div class="topline"></div><div class="content">
 <header class="header">
 <div class="brand"><img class="logo" src="/global-scholarship-hub-logo.svg" alt="Global Scholarship Hub logo"><div><div class="brand-name">GLOBAL SCHOLARSHIP HUB</div><div class="brand-sub">SCHOLARSHIP INFORMATION &amp; STUDENT GUIDANCE</div></div></div>
@@ -388,7 +389,11 @@ h1{margin:0;color:var(--ink);font-size:24px;letter-spacing:.8px;line-height:1.2}
 </div></section>
 <section class="contact"><div><b>GLOBAL SCHOLARSHIP HUB — SUPPORT DESK</b><small>For registration enquiries and assistance</small></div><div class="contact-links"><a href="https://wa.me/2206621710">WhatsApp: 662 1710</a><a href="https://wa.me/2206639492">WhatsApp: 663 9492</a></div></section>
 <footer class="footer"><div><strong>GLOBAL SCHOLARSHIP HUB (GSH)</strong><br>Keep this document for your personal records.<br>Quote your GSH reference number when making enquiries.</div><div class="footer-seal">GSH<br>RECORD</div></footer>
-</div></article></main></body></html>
+</div></article></main><script>
+function downloadReceipt(){document.title="GSH Registration Acknowledgement";window.print();}
+function printReceipt(){window.print();}
+</script>
+</body></html>
 """, applicant=applicant, registered_at=registered_at, qr_image=qr_image)
 
 
