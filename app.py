@@ -296,7 +296,7 @@ button,a.back{border:0;border-radius:9px;padding:13px 18px;background:#1768bd;co
 @media print{body{padding:0;background:#fff}.receipt{margin:0 auto;box-shadow:none;border:0;max-width:none}.actions{display:none}.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <main class="receipt">
-<div class="brand">GLOBAL SCHOLARSHIP HUB</div>
+<div class="brand"><img src="/global-scholarship-hub-logo.svg" alt="Global Scholarship Hub logo" style="display:block;width:112px;height:112px;object-fit:contain;margin:0 auto 10px"><span>GLOBAL SCHOLARSHIP HUB</span></div>
 <h1 style="text-align:center;font-size:21px;margin:10px 0">STUDENT REGISTRATION ACKNOWLEDGEMENT</h1>
 <p class="subtitle">Official confirmation that your registration details were submitted</p>
 <div class="status">REGISTRATION RECEIVED · {{ "GSH" ~ applicant.id }}</div>
